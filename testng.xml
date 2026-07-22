@@ -1,0 +1,27 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="DemoQA ">
+
+    <test name="Locators">
+
+        <classes>
+
+            <class name="test.TextBox"/>
+
+            <class name="test.CheckBox"/>
+
+            <class name="test.RadioButton"/>
+
+            <class name="test.Button"/>
+
+            <class name="test.Tables"/>
+
+            <class name="test.Links"/>
+
+            <class name="test.Dynamic"/>
+
+        </classes>
+
+    </test>
+
+</suite>
