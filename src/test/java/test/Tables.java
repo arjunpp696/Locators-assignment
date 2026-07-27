@@ -23,16 +23,18 @@ public class Tables extends BaseTest {
         driver.findElement(By.id("submit")).click();
 
         driver.findElement(By.id("searchBox")).sendKeys(config.getFirstName());
+        String row = driver.findElement(By.xpath("//tbody/tr[last()]")).getText();
 
+        System.out.println(row);
 
-        String tableText = driver.findElement(By.tagName("tbody")).getText();
+//        System.out.println(tableText);
+        softAssert.assertTrue(row.contains(config.getFirstName()));
+        softAssert.assertTrue(row.contains(config.getLastName()));
+        softAssert.assertTrue(row.contains(config.getTableEmail()));
+        softAssert.assertTrue(row.contains(config.getAge()));
+        softAssert.assertTrue(row.contains(config.getSalary()));
+        softAssert.assertTrue(row.contains(config.getDepartment()));
 
-        softAssert.assertTrue(tableText.contains(config.getFirstName()));
-        softAssert.assertTrue(tableText.contains(config.getLastName()));
-        softAssert.assertTrue(tableText.contains(config.getTableEmail()));
-        softAssert.assertTrue(tableText.contains(config.getAge()));
-        softAssert.assertTrue(tableText.contains(config.getSalary()));
-        softAssert.assertTrue(tableText.contains(config.getDepartment()));
         softAssert.assertAll();
     }
 }
