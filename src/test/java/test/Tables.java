@@ -1,8 +1,11 @@
 package test;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
+
+import java.util.List;
 
 public class Tables extends BaseTest {
 
@@ -23,17 +26,19 @@ public class Tables extends BaseTest {
         driver.findElement(By.id("submit")).click();
 
         driver.findElement(By.id("searchBox")).sendKeys(config.getFirstName());
-        String row = driver.findElement(By.xpath("//tbody/tr[last()]")).getText();
+        WebElement lastRow = driver.findElement(By.xpath("//tbody/tr[last()]"));
 
-        System.out.println(row);
+        List<WebElement> cells = lastRow.findElements(By.tagName("td"));
+        System.out.println(cells.get(0).getText());
 
-//        System.out.println(tableText);
-        softAssert.assertTrue(row.contains(config.getFirstName()));
-        softAssert.assertTrue(row.contains(config.getLastName()));
-        softAssert.assertTrue(row.contains(config.getTableEmail()));
-        softAssert.assertTrue(row.contains(config.getAge()));
-        softAssert.assertTrue(row.contains(config.getSalary()));
-        softAssert.assertTrue(row.contains(config.getDepartment()));
+        softAssert.assertEquals(cells.get(0).getText(), config.getFirstName());
+        softAssert.assertEquals(cells.get(1).getText(), config.getLastName());
+        softAssert.assertEquals(cells.get(2).getText(), config.getAge());
+        softAssert.assertEquals(cells.get(3).getText(), config.getTableEmail());
+        softAssert.assertEquals(cells.get(4).getText(), config.getSalary());
+        softAssert.assertEquals(cells.get(5).getText(), config.getDepartment());
+
+        softAssert.assertAll();;
 
         softAssert.assertAll();
     }
