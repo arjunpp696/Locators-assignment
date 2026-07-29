@@ -21,6 +21,7 @@ public class Button extends BaseTest {
         Actions actions = new Actions(driver);
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
 
+
         WebElement doubleClick = driver.findElement(By.id("doubleClickBtn"));
         actions.doubleClick(doubleClick).perform();
 
